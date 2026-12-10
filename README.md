@@ -77,6 +77,7 @@ something, so the curtain is how we ask. Turn your volume up.
 | `C` | Chaos mode (hue-cycling, triple particles, more bears every jackpot) |
 | `P` | Auditor mode: the plain, bear-free output |
 | `G` | Skip to the grand finale |
+| `R` | **Wild Spin**: the reels land on random numbers from your range instead of counting (endless; `G` ends the show) |
 | `↑ ↑ ↓ ↓ ← → ← → B A` | The King has entered the building |
 
 Also in the control panel:
@@ -92,7 +93,7 @@ Also in the control panel:
 automatically if your OS asks for reduced motion, and you can also switch it
 on from the curtain screen before the show starts.
 
-URL extras for the curious: `index.html#autostart&speed=8&from=1&to=30&calm`.
+URL extras for the curious: `index.html#autostart&speed=8&from=1&to=30&calm` (add `&wild` to start in Wild Spin).
 
 ## How it's built
 

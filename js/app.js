@@ -20,7 +20,7 @@
     rules: Core.CLASSIC_RULES, from: 1, to: 100, n: 1, dir: 1,
     results: [], credits: 0, shownCredits: 0, biggest: 0, drought: 0,
     auto: false, busy: false, speed: 4, timer: null, started: false, finished: false,
-    elvis: false, chaos: false, calm: false
+    elvis: false, chaos: false, calm: false, wild: false
   };
 
   var el = {
@@ -222,18 +222,43 @@
   // ------------------------------------------------------------------ the main event
   function inRange(n) { return S.dir > 0 ? n <= S.to : n >= S.to; }
 
+  // ------------------------------------------------------------------ secret: WILD SPIN
+  // The reels stop counting and land anywhere in the range. Endless; press G for the finale.
+  function wildNumber() {
+    var lo = Math.min(S.from, S.to), hi = Math.max(S.from, S.to);
+    return lo + Math.floor(Math.random() * (hi - lo + 1));
+  }
+  function toggleWild() {
+    S.wild = !S.wild;
+    if (S.finished && S.wild) reset();
+    $('slot').classList.toggle('wild', S.wild);
+    document.querySelector('.slot-label').textContent = S.wild ? '✨ WILD SPIN ✨' : 'FIZZ-O-MATIC 3000';
+    if (S.wild) {
+      caption('🎲 WILD SPIN MODE 🎲  Any number, any time!', 2400);
+      MC.speak('Wild spin mode! The reels are off the leash! Any number can hit!', { pitch: 1, rate: 1.1 });
+      Audio.sfx.jackpot();
+      FX.fireworks(S.calm ? 1 : 4);
+      allBears().forEach(function (b) { Bears.say(b, pick(['Wild!', 'Anything goes!', 'Feeling lucky?', 'Ooh, random!']), 1500); });
+    } else {
+      caption('Back to counting, nice and orderly. Next up: ' + S.n, 2000);
+      MC.speak('Back to the classic table.');
+      Audio.sfx.custom();
+    }
+    if (!S.wild && !inRange(S.n)) { S.auto = false; syncAuto(); finale(); }
+  }
+
   async function step() {
     if (S.busy || S.finished) return;
-    if (!inRange(S.n)) { finale(); return; }
+    if (!S.wild && !inRange(S.n)) { finale(); return; }
     S.busy = true;
-    var r = Core.evaluate(S.n, S.rules);
+    var r = Core.evaluate(S.wild ? wildNumber() : S.n, S.rules);
     var ms = interval();
 
     // pull the lever
     el.lever.classList.add('pulled');
     if (!fast()) Audio.sfx.lever();
     setTimeout(function () { el.lever.classList.remove('pulled'); }, 260);
-    el.nowN.textContent = r.n;
+    el.nowN.textContent = S.wild ? '?' : r.n;
 
     if (!fast()) {
       chaseSlotLights(true);
@@ -249,9 +274,11 @@
       await spinReels(r.n, 0);
     }
     reveal(r);
-    S.n += S.dir;
+    el.nowN.textContent = r.n;
     S.busy = false;
+    if (S.wild) return; // the wild table never closes
 
+    S.n += S.dir;
     if (!inRange(S.n)) {
       S.auto = false; syncAuto();
       clearTimeout(S.finaleTimer);
@@ -535,6 +562,7 @@
       case 'c': $('chaos').click(); break;
       case 'p': showPlain(); break;
       case 'g': finale(); break;
+      case 'r': toggleWild(); break;
       case '?': case 'h': $('help').hidden = false; break;
     }
   });
@@ -556,6 +584,7 @@
   if (opts.from || opts.to) reset();
   if (opts.skipcurtain) $('curtain').style.display = 'none';
   if (opts.noanim) document.head.insertAdjacentHTML('beforeend', '<style>*,*::before,*::after{animation:none!important;transition:none!important}</style>');
+  if (opts.wild) toggleWild();
   if (opts.autostart) openShow();
   window.TheGrandFizzBuzz = { state: S, step: step, finale: finale, elvisMode: elvisMode }; // for the curious
 })();
