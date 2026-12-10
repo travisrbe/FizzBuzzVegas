@@ -223,7 +223,7 @@
   function inRange(n) { return S.dir > 0 ? n <= S.to : n >= S.to; }
 
   // ------------------------------------------------------------------ secret: WILD SPIN
-  // The reels stop counting and land anywhere in the range. Endless; press G for the finale.
+  // The reels stop counting and land anywhere in the range. Rolling the "To" number ends the show.
   function wildNumber() {
     var lo = Math.min(S.from, S.to), hi = Math.max(S.from, S.to);
     return lo + Math.floor(Math.random() * (hi - lo + 1));
@@ -248,7 +248,7 @@
   }
 
   async function step() {
-    if (S.busy || S.finished) return;
+    if (S.busy || S.finished || S.ending) return;
     if (!S.wild && !inRange(S.n)) { finale(); return; }
     S.busy = true;
     var r = Core.evaluate(S.wild ? wildNumber() : S.n, S.rules);
@@ -276,7 +276,16 @@
     reveal(r);
     el.nowN.textContent = r.n;
     S.busy = false;
-    if (S.wild) return; // the wild table never closes
+    if (S.wild) {
+      // the wild table closes only when the reels land on the last number of the range (100 by default)
+      if (r.n === S.to) {
+        S.auto = false; S.ending = true; syncAuto();
+        caption('🎯 THE HOUSE NUMBER! ' + r.n + ' ends the wild ride!', 2200);
+        clearTimeout(S.finaleTimer);
+        S.finaleTimer = setTimeout(finale, fast() ? 1200 : 2600);
+      }
+      return;
+    }
 
     S.n += S.dir;
     if (!inRange(S.n)) {
@@ -393,7 +402,7 @@
     S.from = f; S.to = t; S.dir = t >= f ? 1 : -1;
   }
   function reset() {
-    clearTimeout(S.timer); clearTimeout(S.finaleTimer);
+    clearTimeout(S.timer); clearTimeout(S.finaleTimer); S.ending = false;
     readRange();
     S.n = S.from; S.results = []; S.credits = 0; S.shownCredits = 0; S.biggest = 0; S.drought = 0; S.finished = false; S.busy = false;
     el.credits.textContent = '0'; el.lastWin.textContent = '0'; el.nowN.textContent = '—';
@@ -437,7 +446,7 @@
   // ------------------------------------------------------------------ finale
   function finale() {
     if (S.finished) return;
-    S.finished = true; S.auto = false; syncAuto(); clearTimeout(S.timer);
+    S.finished = true; S.ending = false; S.auto = false; syncAuto(); clearTimeout(S.timer);
     var t = Core.tally(S.results);
     $('finaleStats').innerHTML =
       'Tonight the bears counted <b>' + t.total + '</b> numbers.<br>' +

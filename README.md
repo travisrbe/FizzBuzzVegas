@@ -77,7 +77,7 @@ something, so the curtain is how we ask. Turn your volume up.
 | `C` | Chaos mode (hue-cycling, triple particles, more bears every jackpot) |
 | `P` | Auditor mode: the plain, bear-free output |
 | `G` | Skip to the grand finale |
-| `R` | **Wild Spin**: the reels land on random numbers from your range instead of counting (endless; `G` ends the show) |
+| `R` | **Wild Spin**: the reels land on random numbers from your range instead of counting. Rolling the **To** number (100 by default) ends the show |
 | `↑ ↑ ↓ ↓ ← → ← → B A` | The King has entered the building |
 
 Also in the control panel:
