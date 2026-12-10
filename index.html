@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Grand FizzBuzz Casino &amp; Dancing Bear Revue</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐻</text></svg>">
+<link rel="stylesheet" href="css/vegas.css">
+</head>
+<body class="preshow">
+
+<!-- ============================== THE NIGHT SKY & SKYLINE ============================== -->
+<div id="sky" aria-hidden="true"></div>
+<div id="spotlights" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<svg id="skyline" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 200 L0 150 L40 150 L40 120 L70 120 L70 90 L90 90 L90 130 L130 130 L130 60 L140 40 L150 60 L150 130 L190 130 L190 100 L240 100 L240 140 L270 140 L270 70 L300 70 L300 50 L330 50 L330 70 L350 70 L350 140 L400 140 L400 110 L420 30 L440 110 L440 150 L480 150 L480 80 L520 80 L520 120 L560 120 L560 20 L566 0 L572 20 L572 120 L620 120 L620 90 L680 90 L680 130 L720 130 L720 60 L760 60 L760 140 L800 140 L800 100 L830 100 L830 45 L860 45 L860 100 L900 100 L900 135 L950 135 L950 85 L990 85 L990 125 L1030 125 L1030 70 L1060 50 L1090 70 L1090 140 L1130 140 L1130 110 L1170 110 L1170 150 L1200 150 L1200 200Z" fill="#0a0418"/>
+</svg>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- ============================== THE CURTAIN ============================== -->
+<div id="curtain">
+  <div class="drape left"></div>
+  <div class="drape right"></div>
+  <div class="valance"></div>
+  <div class="curtain-card">
+    <p class="ladies">Ladies &amp; Gentlemen, Bears &amp; Cubs&hellip;</p>
+    <h1 class="neon-title">The Grand<br><span>FizzBuzz</span></h1>
+    <p class="presents">Casino &bull; Resort &bull; Dancing Bear Revue</p>
+    <button id="startBtn" class="big-gold">🎰 PULL TO START THE SHOW 🎰</button>
+    <p class="warning">⚠ Contains flashing lights, loud brass, and unreasonable amounts of confetti.
+      <label><input type="checkbox" id="startReduced"> Tone it down (reduced motion &amp; flashing)</label></p>
+  </div>
+</div>
+
+<!-- ============================== THE MARQUEE ============================== -->
+<header id="marquee">
+  <div class="bulbs top"></div>
+  <div class="sign">
+    <div class="sign-small">★ ★ ★ &nbsp; LIVE! TONIGHT! EVERY NIGHT! &nbsp; ★ ★ ★</div>
+    <h1 class="neon flicker" data-text="THE GRAND FIZZBUZZ">THE GRAND <em>F</em>IZZBU<em>Z</em>Z</h1>
+    <div class="sign-sub">CASINO &bull; RESORT &bull; <span class="rainbow">DANCING BEAR REVUE</span></div>
+  </div>
+  <div class="bulbs bottom"></div>
+  <div id="discoball" aria-hidden="true"><div class="string"></div><div class="ball"></div></div>
+</header>
+
+<!-- ============================== THE CASINO FLOOR ============================== -->
+<main id="floor">
+
+  <!-- The slot machine -->
+  <section id="slot">
+    <div class="slot-top">
+      <div class="slot-label">FIZZ-O-MATIC 3000</div>
+      <div class="slot-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="reels" id="reels"></div>
+    <div class="payline">
+      <div id="result" class="result" aria-live="polite">READY</div>
+      <div id="resultSub" class="result-sub">pull the lever, high roller</div>
+    </div>
+    <div class="slot-bottom">
+      <div class="credits">CREDITS <b id="credits">0</b></div>
+      <div class="credits">NUMBER <b id="nowN">—</b></div>
+      <div class="credits">WIN <b id="lastWin">0</b></div>
+    </div>
+    <button id="lever" class="lever" title="Pull the lever (Space)" aria-label="Pull the lever: advance one number"><span class="stick"></span><span class="knob"></span></button>
+    <div id="jackpotLight" class="jackpot-light" aria-hidden="true"></div>
+  </section>
+
+  <!-- The Big Board -->
+  <section id="board">
+    <h2 class="board-title">THE BIG BOARD</h2>
+    <div class="stats" id="stats">
+      <div class="stat number"><span class="lbl">Numbers</span><div class="bar"><i></i></div><b>0</b></div>
+      <div class="stat fizz"><span class="lbl">Fizz</span><div class="bar"><i></i></div><b>0</b></div>
+      <div class="stat buzz"><span class="lbl">Buzz</span><div class="bar"><i></i></div><b>0</b></div>
+      <div class="stat fizzbuzz"><span class="lbl">FizzBuzz</span><div class="bar"><i></i></div><b>0</b></div>
+      <div class="stat custom"><span class="lbl">Specials</span><div class="bar"><i></i></div><b>0</b></div>
+    </div>
+    <div class="odds">House edge: <b>0%</b> (we are bears) &nbsp;|&nbsp; Streak w/o a Fizz: <b id="drought">0</b> &nbsp;|&nbsp; Biggest win: <b id="biggest">0</b></div>
+    <h3 class="board-sub">CHIP TRAY</h3>
+    <div id="chips" class="chips"></div>
+  </section>
+</main>
+
+<!-- ============================== THE STAGE ============================== -->
+<section id="stage">
+  <div class="stage-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="bears" class="bears"></div>
+  <div class="floorboards"></div>
+</section>
+
+<!-- ============================== THE CONTROL PANEL ============================== -->
+<section id="controls">
+  <div class="group">
+    <button id="stepBtn" class="btn gold" title="Space">🎰 Spin One</button>
+    <button id="autoBtn" class="btn hot" title="A">▶ Auto-Play</button>
+    <button id="resetBtn" class="btn">↺ New Show</button>
+  </div>
+  <div class="group">
+    <label>From <input id="from" type="number" value="1" min="-9999" max="99999"></label>
+    <label>To <input id="to" type="number" value="100" min="-9999" max="99999"></label>
+    <label>Speed <input id="speed" type="range" min="1" max="10" value="4"> <output id="speedOut">4</output></label>
+  </div>
+  <div class="group">
+    <label>Rules
+      <select id="mode">
+        <option value="classic">Classic (3 Fizz, 5 Buzz)</option>
+        <option value="high">High Roller (+7 Bazz, +11 Jazz)</option>
+        <option value="custom">Custom Table…</option>
+      </select>
+    </label>
+    <span id="customRules" class="custom-rules" hidden>
+      <input id="rulesText" type="text" value="3:Fizz, 5:Buzz, 7:Bear" title="divisor:word pairs, comma separated" size="22">
+      <button id="applyRules" class="btn small">Apply</button>
+    </span>
+  </div>
+  <div class="group toggles">
+    <label><input type="checkbox" id="music" checked> 🎷 Band</label>
+    <label><input type="checkbox" id="sfx" checked> 🔔 SFX</label>
+    <label><input type="checkbox" id="voice" checked> 🎤 Announcer</label>
+    <label><input type="checkbox" id="chaos"> 🌀 Chaos</label>
+    <label><input type="checkbox" id="reduced"> 😌 Calm</label>
+  </div>
+  <div class="group">
+    <button id="rainBtn" class="btn green" title="M">💸 Make It Rain</button>
+    <button id="bearBtn" class="btn pink" title="B">🐻 Bear Storm</button>
+    <button id="plainBtn" class="btn" title="P">🧾 Auditor Mode</button>
+    <button id="helpBtn" class="btn" title="?">❓</button>
+  </div>
+</section>
+
+<!-- ============================== THE TICKER ============================== -->
+<footer id="footer">
+  <div class="ticker"><div id="ticker" class="ticker-inner">WELCOME TO THE GRAND FIZZBUZZ &bull; ALL BEARS ARE PROFESSIONALLY TRAINED &bull; PLEASE DO NOT FEED THE DEALERS &bull;</div></div>
+  <div class="fineprint">
+    <span id="proof">Certified fair by the Nevada FizzBuzz Gaming Commission (not a real commission). Every result independently verified by modulo arithmetic.</span>
+  </div>
+</footer>
+
+<!-- ============================== OVERLAYS ============================== -->
+<div id="jackpot" class="overlay jackpot" aria-hidden="true">
+  <div class="rays"></div>
+  <div class="jp-text">JACKPOT!<small id="jpSub">FIZZBUZZ</small></div>
+</div>
+
+<div id="announce" class="announce" aria-hidden="true"></div>
+
+<div id="finale" class="overlay finale" hidden>
+  <div class="finale-drape left"></div><div class="finale-drape right"></div>
+  <div class="finale-card">
+    <svg class="bow" viewBox="0 0 200 120" aria-hidden="true">
+      <defs><linearGradient id="ribbon" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#a4001d"/></linearGradient></defs>
+      <path d="M100 60 Q40 -10 20 30 Q10 70 100 60Z" fill="url(#ribbon)" stroke="#ffd700" stroke-width="3"/>
+      <path d="M100 60 Q160 -10 180 30 Q190 70 100 60Z" fill="url(#ribbon)" stroke="#ffd700" stroke-width="3"/>
+      <path d="M96 62 L70 118 L84 110 L90 120 L100 66Z" fill="url(#ribbon)" stroke="#ffd700" stroke-width="2"/>
+      <path d="M104 62 L130 118 L116 110 L110 120 L100 66Z" fill="url(#ribbon)" stroke="#ffd700" stroke-width="2"/>
+      <ellipse cx="100" cy="60" rx="14" ry="12" fill="#d6002a" stroke="#ffd700" stroke-width="3"/>
+    </svg>
+    <h2 class="neon">THANK YOU,<br>LAS VEGAS!</h2>
+    <div id="finaleStats" class="finale-stats"></div>
+    <div class="credits-roll"><div id="creditsRoll"></div></div>
+    <div class="finale-buttons">
+      <button id="encoreBtn" class="big-gold">👏 ENCORE! 👏</button>
+      <button id="closeFinale" class="btn">Linger in the lobby</button>
+    </div>
+  </div>
+</div>
+
+<div id="plain" class="overlay modal" hidden>
+  <div class="modal-card">
+    <h2>🧾 Auditor Mode</h2>
+    <p>For members of the Gaming Commission who are allergic to fun. This is the exact output of the engine, with no bears.</p>
+    <pre id="plainOut"></pre>
+    <button class="btn close-modal">Return to the excitement</button>
+  </div>
+</div>
+
+<div id="help" class="overlay modal" hidden>
+  <div class="modal-card">
+    <h2>🎩 House Rules &amp; Secret Menu</h2>
+    <ul>
+      <li><kbd>Space</kbd> / <kbd>Enter</kbd> — pull the lever (one number)</li>
+      <li><kbd>A</kbd> — auto-play on/off</li>
+      <li><kbd>M</kbd> — make it rain</li>
+      <li><kbd>B</kbd> — bear storm (summon a cub)</li>
+      <li><kbd>F</kbd> — fireworks</li>
+      <li><kbd>C</kbd> — chaos mode</li>
+      <li><kbd>P</kbd> — auditor mode (plain output)</li>
+      <li><kbd>G</kbd> — skip straight to the grand finale</li>
+      <li><kbd>↑ ↑ ↓ ↓ ← → ← → B A</kbd> — <i>the King has entered the building</i></li>
+      <li>Click a bear. Go on. They like it.</li>
+    </ul>
+    <p class="small">Multiples of each rule's divisor say that rule's word; a number matching several rules says all the words in order. Payout = product of the matching divisors. Everything else is pure spectacle.</p>
+    <button class="btn close-modal">Back to the floor</button>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/bears.js"></script>
+<script src="js/announcer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

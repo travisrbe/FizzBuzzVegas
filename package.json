@@ -1,0 +1,15 @@
+{
+  "name": "the-grand-fizzbuzz",
+  "version": "1.0.0",
+  "description": "The most fully-featured, gratuitous, overwrought, Las Vegas dancing-bear FizzBuzz ever committed to version control.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node serve.js",
+    "lounge": "node cli.js",
+    "test": "node --test tests/core.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
